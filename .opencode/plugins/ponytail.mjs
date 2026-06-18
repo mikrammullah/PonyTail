@@ -45,7 +45,7 @@ function parseCommandFile(filePath) {
   const match = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) return null;
   const description = match[1].match(/description:\s*(.+)/)?.[1]?.trim();
-  return { description, prompt: match[2].trim() };
+  return { description, template: match[2].trim() };
 }
 
 export default async ({ client } = {}) => {
