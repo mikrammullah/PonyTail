@@ -23,13 +23,12 @@
   "bugs": {
     "url": "https://github.com/DietrichGebert/ponytail/issues"
   },
-  "main": "./index.mjs",
+  "main": "./.opencode/plugins/ponytail.mjs",
   "exports": {
-    ".": "./index.mjs",
+    ".": "./.opencode/plugins/ponytail.mjs",
     "./plugin": "./.opencode/plugins/ponytail.mjs"
   },
   "files": [
-    "index.mjs",
     "AGENTS.md",
     "hooks/",
     "skills/",

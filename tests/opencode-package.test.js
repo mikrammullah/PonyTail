@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Smoke test: the npm package entry point (index.mjs) resolves and behaves.
+// Smoke test: the npm package entry point (.opencode/plugins/ponytail.mjs) resolves and behaves.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -14,7 +14,7 @@ delete process.env.PONYTAIL_DEFAULT_MODE;
 
 let loadPlugin;
 test.before(async () => {
-  const url = pathToFileURL(path.join(__dirname, '..', 'index.mjs'));
+  const url = pathToFileURL(path.join(__dirname, '..', '.opencode', 'plugins', 'ponytail.mjs'));
   loadPlugin = (await import(url)).default;
 });
 
