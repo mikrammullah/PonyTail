@@ -27,6 +27,7 @@
     "hooks/",
     "skills/",
     ".opencode/plugins/",
+    ".opencode/command/",
     "assets/"
   ],
   "scripts": {
