@@ -123,10 +123,6 @@ pi install git:github.com/DietrichGebert/ponytail
 
 ### OpenCode
 
-```bash
-npm install opencode-ponytail
-```
-
 Add to `opencode.json`:
 
 ```json
@@ -138,10 +134,8 @@ Injects the ruleset every turn at the active level; adds the `/ponytail` command
 To run from a checkout of this repo instead:
 
 ```json
-{ "plugin": ["./index.mjs"] }
+{ "plugin": ["./.opencode/plugins/ponytail.mjs"] }
 ```
-
-The `./` path resolves against your project's `opencode.json`; to share one checkout across projects, point it at the absolute path of `index.mjs` instead (it finds its `hooks/` and `skills/` relative to its own file).
 
 ### Gemini CLI
 
