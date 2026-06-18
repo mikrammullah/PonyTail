@@ -71,7 +71,7 @@ test('config hook registers all ponytail slash commands', async () => {
   assert.ok(cfg.command['ponytail-debt'], 'ponytail-debt command missing');
   assert.ok(cfg.command['ponytail-help'], 'ponytail-help command missing');
   assert.equal(typeof cfg.command['ponytail'].description, 'string');
-  assert.equal(typeof cfg.command['ponytail'].prompt, 'string');
+  assert.equal(typeof cfg.command['ponytail'].template, 'string');
 });
 
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
