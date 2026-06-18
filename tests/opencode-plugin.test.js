@@ -61,4 +61,17 @@ test('unrelated commands do not touch the flag', async () => {
   assert.equal(fs.existsSync(statePath), false);
 });
 
+test('config hook registers all ponytail slash commands', async () => {
+  const hooks = await loadPlugin({});
+  const cfg = { command: {} };
+  hooks.config(cfg);
+  assert.ok(cfg.command['ponytail'], 'ponytail command missing');
+  assert.ok(cfg.command['ponytail-review'], 'ponytail-review command missing');
+  assert.ok(cfg.command['ponytail-audit'], 'ponytail-audit command missing');
+  assert.ok(cfg.command['ponytail-debt'], 'ponytail-debt command missing');
+  assert.ok(cfg.command['ponytail-help'], 'ponytail-help command missing');
+  assert.equal(typeof cfg.command['ponytail'].description, 'string');
+  assert.equal(typeof cfg.command['ponytail'].template, 'string');
+});
+
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
